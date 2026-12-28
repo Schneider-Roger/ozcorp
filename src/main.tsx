@@ -1,5 +1,12 @@
 import React from 'react';
-import ReactDOM from 'react-dom/client';
+import { createRoot } from 'react-dom/client';
 import App from './App';
+import { isPageId } from './routes';
+import './fonts.css';
 import './styles.css';
-ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><App/></React.StrictMode>);
+
+const root = document.getElementById('root');
+if (root) {
+  const page = isPageId(root.dataset.page) ? root.dataset.page : 'inicio';
+  createRoot(root).render(<React.StrictMode><App page={page} search={window.location.search}/></React.StrictMode>);
+}

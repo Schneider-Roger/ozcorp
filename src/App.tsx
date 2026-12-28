@@ -1,37 +1,22 @@
-import { useState, type FormEvent } from 'react';
-import { ArrowUpRight, Code2, Globe, Layers, Workflow, ShieldCheck, Lightbulb, Menu, X } from 'lucide-react';
-const services = [
-  {name:'Sites institucionais',desc:'Presença digital profissional, responsiva e feita para gerar oportunidades.',icon:Globe},
-  {name:'Sistemas web',desc:'Soluções sob medida para organizar e acelerar a operação da sua empresa.',icon:Layers},
-  {name:'Automações',desc:'Mais produtividade ao eliminar tarefas repetitivas dos processos.',icon:Workflow},
-  {name:'Integrações',desc:'Conecte plataformas, equipes e informações em um único fluxo.',icon:Code2},
-  {name:'Manutenção e suporte',desc:'Acompanhamento e evolução contínua da sua solução digital.',icon:ShieldCheck},
-  {name:'Consultoria tecnológica',desc:'Orientação estratégica para investir em tecnologia com clareza.',icon:Lightbulb}
-];
-const nav=[['Início','#inicio'],['Serviços','#servicos'],['Sobre nós','#sobre'],['Projetos','#projetos'],['Contato','#contato']];
-export default function App(){
- const [open,setOpen]=useState(false);
- const [service,setService]=useState('Sites institucionais');
- const [name,setName]=useState('');
- const [email,setEmail]=useState('');
- const [company,setCompany]=useState('');
- const [message,setMessage]=useState('');
- function submit(e:FormEvent<HTMLFormElement>){
-  e.preventDefault();
-  const text=['Olá, OzCorp!','Gostaria de solicitar um orçamento.', 'Nome: '+name,'E-mail: '+email,company?'Empresa: '+company:'','Serviço: '+service,'Projeto: '+message].filter(Boolean).join('\n');
-  window.location.href='mailto:contato@ozcorp.digital?subject='+encodeURIComponent('Orçamento OzCorp')+'&body='+encodeURIComponent(text);
- }
- return <><header className="header"><div className="container headerinner">
- <a className="logo" href="#inicio" aria-label="OzCorp Digital"><span className="logomark">OZ</span><span>OZCORP<small>.digital</small></span></a>
- <nav className={open?'nav navopen':'nav'}>{nav.map(([label,url])=><a href={url} key={url} onClick={()=>setOpen(false)}>{label}</a>)}</nav>
- <a className="navcta" href="#contato">Vamos conversar <ArrowUpRight size={17}/></a>
- <button className="menubtn" onClick={()=>setOpen(!open)} aria-label={open?'Fechar menu':'Abrir menu'}>{open?<X/>:<Menu/>}</button>
- </div></header>
- <main><section className="hero" id="inicio"><div className="container heroinner"><div><span className="eyebrow">● TECNOLOGIA PARA EMPRESAS QUE QUEREM CRESCER</span><h1>Seu negócio tem potencial.<br/><em>Nós criamos o digital</em><br/>para ele acontecer.</h1><p>Sites, sistemas e automações feitos sob medida para transformar desafios em oportunidades reais de crescimento.</p><div className="buttons"><a className="btn primary" href="#contato">Conte sobre seu projeto <ArrowUpRight size={19}/></a><a className="btn outline" href="#servicos">Nossas soluções →</a></div><div className="benefits">✓ Soluções personalizadas &nbsp;&nbsp; ✓ Atendimento consultivo &nbsp;&nbsp; ✓ Foco em resultados</div></div><div className="illustration"><div className="ring"></div><div className="tile"><span>OZ↗</span><small>DIGITAL SOLUTIONS</small></div><div className="floating">✦ INOVAÇÃO EM MOVIMENTO</div></div></div></section>
- <section className="section pale" id="servicos"><div className="container"><div className="sectionhead"><div><span className="kicker">01 / O QUE FAZEMOS</span><h2>Tecnologia que resolve.<br/><em>Resultados que ficam.</em></h2></div><p>Da primeira presença digital a sistemas complexos, desenvolvemos soluções alinhadas à realidade e aos objetivos da sua empresa.</p></div><div className="servicegrid">{services.map((s,i)=>{const Icon=s.icon;return <a href="#contato" className="service" key={s.name} onClick={()=>setService(s.name)}><div className="servicehead"><Icon size={27}/><ArrowUpRight size={21}/></div><span className="count">0{i+1} / SOLUÇÕES DIGITAIS</span><h3>{s.name}</h3><p>{s.desc}</p></a>})}</div></div></section>
- <section className="section" id="sobre"><div className="container about"><div className="aboutart"><strong>OZ</strong><small>IDEIAS → SOLUÇÕES → EVOLUÇÃO</small></div><div><span className="kicker">02 / QUEM SOMOS</span><h2>Tecnologia é o meio.<br/><em>Seu crescimento é o propósito.</em></h2><p>A OzCorp nasceu para aproximar empresas da tecnologia certa para seus desafios. Criamos soluções digitais personalizadas com clareza, colaboração e visão de futuro.</p><p>Mais do que desenvolver software, queremos entender as necessidades do seu negócio e construir uma solução que faça sentido.</p><a href="#contato" className="textlink">Vamos construir algo juntos <ArrowUpRight size={17}/></a></div></div></section>
- <section className="section pale" id="projetos"><div className="container"><div className="sectionhead"><div><span className="kicker">03 / PROJETOS</span><h2>Projetos que começam<br/><em>com boas ideias.</em></h2></div><p>Estamos preparando nosso portfólio. Futuramente, sites e sistemas terão páginas próprias com mais detalhes.</p></div><div className="project"><Code2 size={55}/><div><span className="eyebrow">PORTFÓLIO EM CONSTRUÇÃO</span><h3>O próximo projeto de destaque pode ser o seu.</h3><p>Vamos conversar sobre o que sua empresa precisa criar, melhorar ou automatizar.</p></div><a href="#contato" aria-label="Entrar em contato"><ArrowUpRight size={27}/></a></div></div></section>
- <section className="callout"><div className="container"><span>O PRÓXIMO PASSO COMEÇA AQUI</span><h2>Uma boa ideia merece<br/>sair do papel.</h2><a className="btn dark" href="#contato">Começar meu projeto <ArrowUpRight size={19}/></a></div></section>
- <section className="section" id="contato"><div className="container contact"><div><span className="kicker">04 / CONTATO</span><h2>Vamos transformar<br/><em>sua ideia em solução?</em></h2><p>Conte um pouco sobre seu desafio. Vamos entender sua necessidade e conversar sobre os próximos passos.</p><p>✉ <a href="mailto:contato@ozcorp.digital">contato@ozcorp.digital</a></p></div><form onSubmit={submit}><div className="formrow"><label>Seu nome *<input required value={name} onChange={e=>setName(e.target.value)} placeholder="Seu nome"/></label><label>E-mail *<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="voce@empresa.com.br"/></label></div><label>Empresa (opcional)<input value={company} onChange={e=>setCompany(e.target.value)} placeholder="Nome da empresa"/></label><label>Serviço desejado<select value={service} onChange={e=>setService(e.target.value)}>{services.map(s=><option key={s.name}>{s.name}</option>)}</select></label>{service==='Sites institucionais'&&<div className="estimate"><small>ORÇAMENTO ESTIMADO PARA SITES</small><strong>R$ 1.200 – R$ 2.000</strong><span>Faixa preliminar, sujeita à definição dos preços e ao escopo.</span></div>}<label>Conte sobre seu projeto *<textarea required rows={5} value={message} onChange={e=>setMessage(e.target.value)} placeholder="Descreva sua ideia..."/></label><button className="btn primary" type="submit">Preparar solicitação <ArrowUpRight size={18}/></button><small className="note">O formulário abre seu aplicativo de e-mail com a mensagem preenchida. Nenhum dado é armazenado aqui.</small></form></div></section></main>
- <footer><div className="container footerinner"><div><strong>OZCORP<span>.digital</span></strong><p>Soluções digitais com propósito.<br/>Feitas para o próximo passo do seu negócio.</p></div><div className="footnav">{nav.map(([label,url])=><a href={url} key={url}>{label}</a>)}</div></div><div className="container copyright">© {new Date().getFullYear()} OzCorp Digital. Todos os direitos reservados.</div></footer></>;
+import Layout from './components/Layout';
+import Home from './pages/Home';
+import Services from './pages/Services';
+import About from './pages/About';
+import Projects from './pages/Projects';
+import Contact from './pages/Contact';
+import SiteModel from './pages/SiteModel';
+import SystemModel from './pages/SystemModel';
+import type { PageId } from './routes';
+
+export default function App({ page = 'inicio', search = '' }: { page?: PageId; search?: string }) {
+  const views = {
+    inicio: <Home page={page}/>,
+    servicos: <Services page={page}/>,
+    sobre: <About page={page}/>,
+    projetos: <Projects page={page}/>,
+    contato: <Contact search={search}/>,
+    'modelo-site': <SiteModel page={page}/>,
+    'modelo-sistema': <SystemModel page={page}/>,
+  };
+  return <Layout page={page}>{views[page]}</Layout>;
 }
