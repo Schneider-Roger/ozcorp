@@ -1,10 +1,14 @@
+/** Commercial reference prices approved in OzCorp_Precificacao.xlsx. */
 export const services = [
-  ['site', 'Sites institucionais'],
-  ['sistema', 'Sistemas web empresariais'],
-  ['automacao', 'Automações'],
-  ['integracao', 'Integrações'],
-  ['suporte', 'Manutenção e suporte'],
-  ['consultoria', 'Consultoria tecnológica'],
+  ['landing', 'Landing page', 990, 'project'],
+  ['site', 'Site essencial', 1990, 'project'],
+  ['site-profissional', 'Site profissional', 2890, 'project'],
+  ['sistema', 'Sistema web inicial', 7900, 'project'],
+  ['automacao', 'Automação simples', 1690, 'project'],
+  ['integracao', 'Integração via API', 2690, 'project'],
+  ['consultoria', 'Consultoria (2h)', 320, 'session'],
+  ['suporte', 'Suporte mensal básico', 199, 'monthly'],
+  ['suporte-plus', 'Suporte mensal plus', 449, 'monthly'],
 ] as const;
 
 export type ServiceId = typeof services[number][0];
@@ -18,12 +22,22 @@ export function serviceFromSearch(search: string): ServiceId | '' {
   return isServiceId(value) ? value : '';
 }
 
+function currency(amount: number): string {
+  return 'R$ ' + new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(amount);
+}
+
 export function estimateFor(service: string) {
-  if (!isServiceId(service)) return null;
-  if (service === 'site') {
-    return { title: 'R$ 1.200 a R$ 2.000', detail: 'Estimativa preliminar para sites institucionais. Valor final sujeito à definição de preços e análise de escopo.' };
+  const offer = services.find(([id]) => id === service);
+  if (!offer) return null;
+  const [, , amount, kind] = offer;
+  const price = currency(amount);
+  if (kind === 'monthly') {
+    return { title: price + '/mês', detail: 'Valor mensal do plano escolhido. O escopo do suporte e as condições de atendimento serão definidos na proposta.' };
   }
-  return { title: 'Sob consulta', detail: 'O investimento depende dos requisitos e da complexidade do projeto.' };
+  if (kind === 'session') {
+    return { title: price + ' / 2h', detail: 'Valor referente a 2 horas de consultoria. O objetivo e o escopo serão alinhados na proposta.' };
+  }
+  return { title: 'A partir de ' + price, detail: 'Preço inicial de referência. O valor final depende da análise dos requisitos e do escopo do projeto.' };
 }
 
 export type QuoteInput = { nome: string; email: string; empresa: string; servico: string; mensagem: string };
@@ -50,7 +64,7 @@ export function prepareQuote(input: QuoteInput): { ok: true; text: string } | { 
     'Descrição do projeto:',
     message,
     '',
-    'Estimativa não vinculante; proposta final sujeita à análise de escopo.',
+    'Valor de referência do serviço escolhido. A proposta final está sujeita à confirmação do escopo e das condições comerciais.',
   ];
   return { ok: true, text: lines.join('\n') };
 }

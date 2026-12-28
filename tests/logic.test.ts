@@ -22,17 +22,31 @@ test('service navigation preserves the valid quote query and detail anchor', () 
   assert.equal(isPageId(undefined), false);
 });
 
-test('site range is preliminary, other services are custom, unknown service rejected', () => {
-  assert.equal(estimateFor('site')?.title, 'R$ 1.200 a R$ 2.000');
-  assert.match(estimateFor('site')?.detail ?? '', /preliminar/);
-  for (const [id] of services) if (id !== 'site') assert.equal(estimateFor(id)?.title, 'Sob consulta');
+const approvedOffers = [
+  ['landing', 'Landing page', 'A partir de R$ 990,00'],
+  ['site', 'Site essencial', 'A partir de R$ 1.990,00'],
+  ['site-profissional', 'Site profissional', 'A partir de R$ 2.890,00'],
+  ['sistema', 'Sistema web inicial', 'A partir de R$ 7.900,00'],
+  ['automacao', 'Automação simples', 'A partir de R$ 1.690,00'],
+  ['integracao', 'Integração via API', 'A partir de R$ 2.690,00'],
+  ['consultoria', 'Consultoria (2h)', 'R$ 320,00 / 2h'],
+  ['suporte', 'Suporte mensal básico', 'R$ 199,00/mês'],
+  ['suporte-plus', 'Suporte mensal plus', 'R$ 449,00/mês'],
+] as const;
+
+test('table includes all nine approved prices, without obsolete range or unknown service', () => {
+  assert.equal(services.length, approvedOffers.length);
+  for (const [id, name, title] of approvedOffers) {
+    assert.equal(services.find(([serviceId]) => serviceId === id)?.[1], name);
+    assert.equal(estimateFor(id)?.title, title);
+    assert.match(estimateFor(id)?.detail ?? '', /escopo/i);
+  }
   assert.equal(estimateFor(''), null);
   assert.equal(estimateFor('<script>'), null);
 });
 
-test('query preselect is constrained to known ids', () => {
-  assert.equal(serviceFromSearch('?servico=site'), 'site');
-  assert.equal(serviceFromSearch('?servico=sistema'), 'sistema');
+test('query preselect is constrained to all nine known ids', () => {
+  for (const [id] of approvedOffers) assert.equal(serviceFromSearch('?servico=' + id), id);
   assert.equal(serviceFromSearch('?servico=javascript%3Aalert%281%29'), '');
   assert.equal(serviceFromSearch(''), '');
 });
@@ -43,13 +57,24 @@ test('quote preparation validates mandatory fields, optional company, and trims 
   assert.equal(result.ok, true);
   if (!result.ok) assert.fail(result.error);
   assert.match(result.text, /Nome: Pessoa de teste/);
-  assert.match(result.text, /Estimativa: R\$ 1.200 a R\$ 2.000/);
+  assert.match(result.text, /Estimativa: A partir de R\$ 1\.990,00/);
   assert.doesNotMatch(result.text, /Empresa:/);
   const withCompany = prepareQuote({ ...valid, empresa: 'Empresa teste', servico: 'sistema' });
   assert.equal(withCompany.ok, true);
   if (withCompany.ok) {
     assert.match(withCompany.text, /Empresa: Empresa teste/);
-    assert.match(withCompany.text, /Sob consulta/);
+    assert.match(withCompany.text, /A partir de R\$ 7\.900,00/);
+  }
+});
+test('prepared local quote includes exact price and name for every approved offer', () => {
+  for (const [id, name, title] of approvedOffers) {
+    const result = prepareQuote({ ...valid, servico: id });
+    assert.ok(result.ok);
+    if (result.ok) {
+      assert.ok(result.text.includes('Serviço: ' + name));
+      assert.ok(result.text.includes('Estimativa: ' + title));
+      assert.doesNotMatch(result.text, /R\$ 1\.200|Sob consulta/);
+    }
   }
 });
 test('quote rejects whitespace-only data, unknown service, invalid email and oversized message', () => {

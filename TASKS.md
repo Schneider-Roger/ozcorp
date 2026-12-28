@@ -22,3 +22,21 @@
 - Licenças Inter/Manrope: presentes em src/assets/fonts, public/licenses e dist/licenses, idênticas byte a byte em revalidação independente.
 - Pendências: auditoria WCAG completa, homologação em demais browsers/dispositivos, confirmação de canais e preços definitivos, configuração e validação de produção.
 - Estado: implementação DEV validada nos critérios acima; não liberada para produção; sem deploy nem merge.
+
+# OZ-UI-002 — Evolução visual e tabela comercial
+
+- Autorização expressa do proprietário: atualizar valores definidos na conversa anterior e fazer design mais moderno, com referência ampla à estética premium de tecnologia e produtos.
+- Baseline: commit 196301f66c7806d176ff8f10a268659d58d63492 no PR #1.
+- Fonte comercial: planilha interna OzCorp_Precificacao.xlsx, aba Financeiro, coluna preço proposto, confirmada pelo proprietário. Somente preços públicos e rótulos das ofertas são utilizados; não publicar custos, margens ou demais informações internas.
+- Escopo: nove ofertas na tabela e seletor, preços iniciais dos projetos, consultoria por 2h e suporte mensal; visual mais fluido, imagem ilustrativa original, paleta e logos preservadas, responsividade das sete entradas, mesmos fluxos e links.
+- Exclusões: cópia exata de sites de terceiros, publicação, merge, backend, transmissão de dados, alteração de contatos ou dependências.
+- Riscos: divergência de preço entre telas, confundimento de mensalidade com valor único, contraste/overflow, exposição de dados; fonte única de preços, validações locais e testes independentes.
+- Aceite: nove valores consistentes nos serviços e formulário, preparação/cópia sem envio, preservação dos cinco destinos e dois modelos, renderização responsiva e navegação no Chromium, build/TS e testes.
+- Imagem de campanha: criação original por IA com dispositivo genérico e interface ilustrativa, não representa cliente, case real ou produto de marca específica; WebP local em public/brand/ozcorp-hero.webp. Logos fornecidas pelo proprietário permanecem intactas.
+- Recuperação: novo commit no mesmo PR de desenvolvimento; main preservada, reversão pelo histórico. Sem publicação.
+
+## Evidências UI-002
+- TypeScript / Vite build: PASS (7 HTMLs); testes unitários: 8/8 PASS.
+- QA independente: 41/41 cenários PASS, 21 renderizações Chromium (1440, 390 e 320 px), inspeção visual sem falhas críticas/altas observadas; 7 HTMLs e 12 recursos em subdiretório, navegação/teclado, nove ofertas e unidades, preparo/cópia, privacidade e logos originais byte a byte.
+- Auditoria independente de código e segurança: PASS delimitado a DEV; nenhum novo risco impeditivo identificado; lockfile e dependências inalterados, foto WebP local de 56.450 bytes, sem envio de dados ou novas requisições externas.
+- Pendências: aceite visual do proprietário, testes completos de acessibilidade e outros navegadores/dispositivos físicos, confirmação dos canais de atendimento, validação da hospedagem e autorização de publicação. Sem liberação para produção.
