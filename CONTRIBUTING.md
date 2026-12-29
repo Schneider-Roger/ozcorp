@@ -10,11 +10,11 @@
 - Entradas HTML em `web/`; alterações de rotas exigem atualizar o Vite e os testes.
 - Recursos públicos em `web/public/`; não coloque segredos ou dados internos nessa pasta.
 - Testes em `tests/`; decisões arquiteturais e contratos em `docs/`.
-- Faça branches por tarefa e commits pequenos, com escopo claro. Não integre diretamente na main.
+- Trabalhe diretamente na `main` somente com autorização expressa do proprietário. Faça commits pequenos e com escopo claro. Não crie branches, PRs ou automações que os criem sem autorização específica.
 - Preserve contratos, preços aprovados, URLs e identidade visual fora do escopo da tarefa.
 - Nunca versione `node_modules/`, `dist/`, arquivos .env ou credenciais.
 
-## Verificação antes de abrir PR
+## Verificação antes de gravar alterações na main
 ```sh
 npm ci
 npm test
@@ -22,4 +22,4 @@ npm run typecheck
 npm run build
 ```
 
-Descreva objetivo, alterações, evidências, regressões, limitações e recuperação no PR. Exija revisão independente e aprovação do proprietário antes de integrar ou publicar. A configuração administrativa de proteção da main é uma ação separada.
+Registre objetivo, alterações, evidências, regressões, limitações e recuperação no commit ou documentação pertinente. Exija revisão independente aplicável e aprovação do proprietário antes de gravar alterações na main. Publicação exige autorização própria. A proteção administrativa deve ser compatível com o fluxo direto autorizado.

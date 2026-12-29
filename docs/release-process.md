@@ -1,20 +1,20 @@
 # Processo de integração e release
 
 ## Integração
-1. Criar branch a partir da versão atual da main, com tarefa e escopo definidos.
+1. Trabalhar em cópia local da versão atual da main, com tarefa e escopo definidos.
 2. Executar npm ci, npm run typecheck, npm test, npm run build e npm audit --audit-level=low.
-3. Abrir PR com evidências e revisão independente. O CI Code quality / Validate deve passar antes de integrar.
-4. Pedir aceite ao proprietário; não realizar merge automático ou deploy.
-5. Após integração autorizada, verificar main e CI.
+3. Obter revisão independente aplicável e autorização expressa do proprietário para registrar a alteração na main.
+4. Gravar somente o incremento autorizado por commit comum, sem force push. Não criar branches, PRs, merges ou deploy sem autorização específica.
+5. Verificar main e CI após o commit. Se houver falha, comunicar e corrigir ou reverter com autorização.
 
 ## Versionamento
-Usar SemVer (MAJOR.MINOR.PATCH), considerando o estado 0.x atual: major para incompatibilidades, minor para incrementos funcionais e patch para correções compatíveis. Antes da versão 1.0.0, documentar explicitamente mudanças incompatíveis. Atualizar package.json e package-lock.json juntos, registrar mudanças no CHANGELOG.md e criar tag vX.Y.Z somente após a versão ser aprovada e validada.
- 
+Usar SemVer (MAJOR.MINOR.PATCH); antes de 1.0.0, documentar mudanças incompatíveis. Atualizar package.json e package-lock.json juntos quando pertinente, registrar mudanças no CHANGELOG.md e criar tag vX.Y.Z somente após aprovação e validação.
+
 ## Publicação e recuperação
-Uma release no GitHub não equivale a deploy. Somente publicar no ambiente aprovado mediante autorização própria, com evidências e versão identificada. Reverter alterações por commit de reversão, sem reescrever o histórico da main.
+Uma release no GitHub não equivale a deploy. Publicar somente mediante autorização própria, com evidências e versão identificada. Reverter por commit, sem reescrever o histórico da main.
 
 ## Proteção recomendada da main
-Configurar no GitHub: exigir PR, exigir check Validate quando disponível na main, bloquear exclusão e force push, e definir revisão obrigatória de acordo com a disponibilidade de colaboradores distintos do autor. Não habilitar restrições que bloqueiem o único mantenedor sem um procedimento de recuperação acordado. A configuração administrativa depende de autorização e não é ativada por este documento.
+Bloquear exclusão e force push. Não exigir PR se isso contrariar o fluxo direto autorizado pelo proprietário. Definir controles administrativos e recuperação somente por decisão específica; nenhuma proteção é ativada por este documento.
 
 ## Dependências
-Dependabot propõe PRs semanais para npm e GitHub Actions. Revisar mudanças, licenças, vulnerabilidades e compatibilidade; não habilitar merge automático. A configuração só entra em vigor na branch padrão após integração. O CI falha quando npm audit encontra advisories de baixa gravidade ou superiores.
+Atualizações de versão do Dependabot estão desativadas no repositório para evitar a geração de branches e PRs. Revisar dependências e vulnerabilidades manualmente e pelo CI, sem atualização automática. O CI falha quando npm audit encontra avisos de baixa gravidade ou superiores. Alertas de segurança podem permanecer ativos; a criação de PRs de segurança depende também das configurações administrativas do GitHub e deve permanecer desativada salvo autorização específica.
