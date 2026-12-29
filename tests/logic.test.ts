@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { routes, pageHref, brandHref, isPageId, primaryNav, type PageId } from '../src/lib/routes.ts';
-import { services, estimateFor, serviceFromSearch, prepareQuote, sitePackages, supportPlans } from '../src/data/pricing.ts';
+import { routes, pageHref, brandHref, isPageId, primaryNav, type PageId } from '../web/src/lib/routes.ts';
+import { services, estimateFor, serviceFromSearch, prepareQuote, sitePackages, supportPlans } from '../web/src/data/pricing.ts';
 
 test('every page links to clean directory URLs below an arbitrary hosting prefix', () => {
   for (const source of Object.keys(routes) as PageId[]) {
@@ -30,11 +30,11 @@ test('service navigation preserves the valid quote query and detail anchor', () 
 });
 
 test('public pages are indexable and the project models stay hidden from search', async () => {
-  const publicPages = ['../index.html', '../servicos/index.html', '../sobre/index.html', '../contato/index.html'];
+  const publicPages = ['../web/index.html', '../web/servicos/index.html', '../web/sobre/index.html', '../web/contato/index.html'];
   const hiddenPages = [
-    '../projetos/index.html',
-    '../projetos/modelo-site/index.html',
-    '../projetos/modelo-sistema/index.html',
+    '../web/projetos/index.html',
+    '../web/projetos/modelo-site/index.html',
+    '../web/projetos/modelo-sistema/index.html',
   ];
 
   for (const path of publicPages) {

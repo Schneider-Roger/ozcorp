@@ -2,6 +2,17 @@
 
 Frontend do redesign OZ-UX-003 v0.3 / UI-001 com evolução UI-002, em React + TypeScript + Vite. O projeto oferece páginas independentes com entradas HTML próprias, sem exigir regras de fallback de SPA.
 
+## Estrutura
+
+- `web/` — aplicação Vite, páginas HTML, código e recursos públicos.
+- `web/src/` — componentes React, páginas, dados comerciais, utilitários, estilos e fontes.
+- `web/public/` — imagens, favicon e licenças estáticas.
+- `tests/` — testes automatizados.
+- `docs/` — arquitetura e contratos.
+- Configurações e lockfile na raiz; artefatos gerados em `dist/` (não versionados).
+
+Consulte [a arquitetura](docs/architecture.md) e [o guia de contribuição](CONTRIBUTING.md).
+
 ## Executar localmente
 
 Use Node.js 24 (versão testada 24.24.0) e npm.
@@ -11,7 +22,7 @@ npm ci
 npm run dev
 ```
 
-Abra o endereço informado no terminal pelo Vite. Não abra diretamente os arquivos HTML-fonte (o navegador não compila TSX).
+Execute os comandos na raiz do repositório, não dentro de `web/`. Abra o endereço informado no terminal pelo Vite. Não abra diretamente os arquivos HTML-fonte (o navegador não compila TSX).
 
 ## Validar e gerar build
 
@@ -26,7 +37,7 @@ O build de produção está em `dist/`. A configuração Vite usa base relativa,
 
 ## Páginas e URLs
 
-Cada diretório de página usa `index.html` como entrada estática, padrão que permite ao servidor servir URLs limpas sem expor o nome do arquivo. O site mantém entradas MPA independentes no Vite:
+Os caminhos de origem abaixo ficam dentro de `web/`. Cada diretório de página usa `index.html` como entrada estática, padrão que permite ao servidor servir URLs limpas sem expor o nome do arquivo. O site mantém entradas MPA independentes no Vite:
 
 - `/` — Início (`index.html`).
 - `/servicos/` — seis serviços detalhados (`servicos/index.html`).
@@ -41,7 +52,7 @@ O formulário exige nome, e-mail, serviço e descrição do projeto; empresa é 
 
 ## Identidade visual
 
-Logos originais WebP fornecidas pelo proprietário, preservadas sem redesenho, em `public/brand/`. SVGs preexistentes preservados no repositório, mas não usados na interface. As fontes Manrope e Inter são locais, subconjuntos WOFF dos arquivos de origem, com licenças SIL OFL incluídas em `src/assets/fonts/`. Nenhuma fonte externa é requisitada. O visual da Home usa imagem original gerada para a OzCorp, ilustrativa de uma interface de software e não de um projeto real, otimizada em WebP e servida localmente. O layout segue os tokens aprovados (preto, branco, cinza, azul #2457FF) e os estados de interação do protótipo.
+Logos originais WebP fornecidas pelo proprietário, preservadas sem redesenho, em `web/public/brand/`. SVGs preexistentes preservados no repositório, mas não usados na interface. As fontes Manrope e Inter são locais, subconjuntos WOFF dos arquivos de origem, com licenças SIL OFL incluídas em `web/src/assets/fonts/`. Nenhuma fonte externa é requisitada. O visual da Home usa imagem original gerada para a OzCorp, ilustrativa de uma interface de software e não de um projeto real, otimizada em WebP e servida localmente. O layout segue os tokens aprovados (preto, branco, cinza, azul #2457FF) e os estados de interação do protótipo.
 
 ## Testes e limites
 
