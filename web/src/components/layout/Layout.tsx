@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, type ReactNode } from 'react';
 import { Facebook, Instagram } from 'lucide-react';
-import { brandHref, pageHref, primaryNav, type PageId } from '../lib/routes';
+import { brandHref, pageHref, primaryNav, type PageId } from '../../lib/routes';
 
 function SocialIcons() {
   return <div className="social-icons" role="group" aria-label="Redes sociais">
@@ -13,8 +13,7 @@ function Brand({ page }: { page: PageId }) {
   return <a className="logo" href={pageHref(page, 'inicio')} aria-label="OzCorp Digital, início"><img src={brandHref(page, 'horizontal')} width={1600} height={451} alt="OzCorp Digital" /></a>;
 }
 function Nav({ page }: { page: PageId }) {
-  const active = page === 'modelo-site' || page === 'modelo-sistema' ? 'projetos' : page;
-  return <>{primaryNav.map(([id, label]) => <a key={id} href={pageHref(page, id)} aria-current={active === id ? 'page' : undefined}>{label}</a>)}</>;
+  return <>{primaryNav.map(([id, label]) => <a key={id} href={pageHref(page, id)} aria-current={page === id ? 'page' : undefined}>{label}</a>)}</>;
 }
 export default function Layout({ page, children }: { page: PageId; children: ReactNode }) {
   const [open, setOpen] = useState(false);

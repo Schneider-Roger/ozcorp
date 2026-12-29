@@ -1,5 +1,5 @@
 import { useRef, useState, type FormEvent } from 'react';
-import { services, estimateFor, serviceFromSearch, prepareQuote, limits } from '../data/pricing';
+import { quoteServices, quoteEstimateFor, serviceFromSearch, prepareQuote, limits } from '../features/quote/quote';
 
 export default function Contact({ search = '' }: { search?: string }) {
   const [service, setService] = useState<string>(() => serviceFromSearch(search));
@@ -8,7 +8,7 @@ export default function Contact({ search = '' }: { search?: string }) {
   const [channelMessage, setChannelMessage] = useState('');
   const [copyStatus, setCopyStatus] = useState('');
   const output = useRef<HTMLTextAreaElement>(null);
-  const estimate = estimateFor(service);
+  const estimate = quoteEstimateFor(service);
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -64,7 +64,7 @@ export default function Contact({ search = '' }: { search?: string }) {
         <label>E-mail *<input name="email" type="email" required maxLength={limits.email} autoComplete="email" placeholder="voce@empresa.com.br"/></label>
       </div>
       <label>Empresa (opcional)<input name="empresa" maxLength={limits.empresa} autoComplete="organization" placeholder="Nome da empresa"/></label>
-      <label>Serviço ou pacote desejado *<select name="servico" required value={service} onChange={event => { setService(event.target.value); clearResult(); }}><option value="">Selecione uma solução</option>{services.map(([id, title]) => <option key={id} value={id}>{title}</option>)}</select></label>
+      <label>Serviço ou pacote desejado *<select name="servico" required value={service} onChange={event => { setService(event.target.value); clearResult(); }}><option value="">Selecione uma solução</option>{quoteServices.map(([id, title]) => <option key={id} value={id}>{title}</option>)}</select></label>
       <div id="estimate" className="estimate" hidden={!estimate} aria-live="polite">{estimate && <><strong>{estimate.title}</strong><span>{estimate.detail}</span></>}</div>
       <label>Conte sobre seu projeto *<textarea name="mensagem" rows={5} required maxLength={limits.mensagem} placeholder="O que você gostaria de desenvolver ou melhorar?"/></label>
       <button type="submit" className="button primary">Preparar solicitação</button>

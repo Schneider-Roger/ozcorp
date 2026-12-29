@@ -2,8 +2,9 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
 import { isPageId } from './lib/routes';
-import './fonts.css';
-import './styles.css';
+import './styles/fonts.css';
+import './styles/global.css';
+import './styles/responsive.css';
 
 const root = document.getElementById('root');
 if (root) {

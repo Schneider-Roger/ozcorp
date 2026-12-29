@@ -6,7 +6,7 @@
 - Inicie o desenvolvimento com `npm run dev`.
 
 ## Organização e mudanças
-- Código do site em `web/src/`; mantenha componentes e lógica de domínio separados.
+- Código do site em `web/src/`: componentes compartilhados em `components/layout/`, componentes comerciais em `components/services/`, catálogo público em `data/`, regras de orçamento em `features/quote/` e CSS em `styles/` (fontes, regras gerais e responsividade, nesta ordem).
 - Entradas HTML em `web/`; alterações de rotas exigem atualizar o Vite e os testes.
 - Recursos públicos em `web/public/`; não coloque segredos ou dados internos nessa pasta.
 - Testes em `tests/`; decisões arquiteturais e contratos em `docs/`.

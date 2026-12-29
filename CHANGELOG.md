@@ -2,6 +2,9 @@
 
 ## Não lançado
 
+- OZ-REF-002: organização de estilos, layout, componentes comerciais, lógica do orçamento e testes por responsabilidade.
+- Remoção das entradas e páginas de portfólio/modelos; planos de manutenção permanecem em Serviços, mas são excluídos do orçamento (seletor, URL e validação). Preços, inclusões, logos, dependências e demais páginas preservados.
+
 - Configuração de CI com Node.js 24, Actions fixadas por commit, auditoria de dependências e validações de TypeScript, testes e build.
 - Configuração histórica de propostas semanais de atualização de dependências (Dependabot), posteriormente removida por determinação do proprietário para impedir branches automáticas.
 - Fluxo de trabalho revisado: somente main mediante autorização expressa, sem novas branches ou PRs automáticos.

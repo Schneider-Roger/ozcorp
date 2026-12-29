@@ -2,10 +2,7 @@ export const routes = {
   inicio: '',
   servicos: 'servicos/',
   sobre: 'sobre/',
-  projetos: 'projetos/',
   contato: 'contato/',
-  'modelo-site': 'projetos/modelo-site/',
-  'modelo-sistema': 'projetos/modelo-sistema/',
 } as const;
 
 export type PageId = keyof typeof routes;
