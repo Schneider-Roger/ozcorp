@@ -40,3 +40,11 @@
 - QA independente: 41/41 cenários PASS, 21 renderizações Chromium (1440, 390 e 320 px), inspeção visual sem falhas críticas/altas observadas; 7 HTMLs e 12 recursos em subdiretório, navegação/teclado, nove ofertas e unidades, preparo/cópia, privacidade e logos originais byte a byte.
 - Auditoria independente de código e segurança: PASS delimitado a DEV; nenhum novo risco impeditivo identificado; lockfile e dependências inalterados, foto WebP local de 56.450 bytes, sem envio de dados ou novas requisições externas.
 - Pendências: aceite visual do proprietário, testes completos de acessibilidade e outros navegadores/dispositivos físicos, confirmação dos canais de atendimento, validação da hospedagem e autorização de publicação. Sem liberação para produção.
+
+# OZ-REF-001 — Organização do repositório
+- Base: main 0fb330117dabe2966abd2e0d0eb47c44fd0c34af. Pedido do proprietário: estrutura profissional de arquivos e pastas.
+- Escopo: concentrar entradas HTML, código e recursos do site em web/; ajustar Vite, TypeScript, referências dos testes e documentação; adicionar convenções de contribuição e editor, versão de Node.
+- Preservar código, assets, conteúdo, sete entradas existentes, navegação, preços, dependências e lockfile. Não alterar PR #2 (CI), configurações administrativas, main ou produção. Não remover funcionalidades nesta tarefa.
+- Aceite: mesmos testes, build e artefatos de saída equivalentes, assets preservados byte a byte; revisão independente em desenvolvimento; PR separado sem merge.
+- Evidências DEV: instalação npm ci com lock original; npm test 11/11 PASS (runner Node com import tsx para evitar IPC restrito, mesmas asserções); typecheck e build PASS. Comparação independente: 34/34 arquivos movidos com conteúdo idêntico, 20/20 arquivos dist com mesmos nomes e SHA-256. QA HTTP local: 7/7 entradas em dev e 7/7 em preview, scripts e ativos 200. npm audit: zero avisos conhecidos na consulta realizada. Sem prova de ausência de vulnerabilidades desconhecidas.
+- Limitações: não houve homologação em navegadores/dispositivos físicos, CI remoto ou produção. PR #2 de CI usa Node 22; ambiente testado e .nvmrc usam Node 24. Alinhar a versão ao revisar aquela tarefa, sem modificar o PR #2 nesta refatoração.

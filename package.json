@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "tsx --test tests/logic.test.ts",
+    "test": "node --import tsx --test tests/logic.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
