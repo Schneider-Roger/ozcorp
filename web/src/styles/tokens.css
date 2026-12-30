@@ -1,0 +1,5 @@
+:root {
+  --ink:#080808; --dark:#111114; --paper:#fff; --muted:#565960; --line:#dedfe2; --soft:#f4f5f7;
+  --blue:#2457ff; --blue-dark:#1944d9; --wrap:1280px; --space:8px;
+  font-family:Inter,Arial,sans-serif; color:var(--ink); background:var(--paper); font-size:16px;
+}

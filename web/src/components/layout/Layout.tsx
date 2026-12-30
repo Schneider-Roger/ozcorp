@@ -1,6 +1,8 @@
+import AmbientBackground from './AmbientBackground';
+import { SiteMotion } from '../../features/motion/SiteMotion';
 import { useState, useEffect, useRef, type ReactNode } from 'react';
 import { Facebook, Instagram } from 'lucide-react';
-import { brandHref, pageHref, primaryNav, type PageId } from '../../lib/routes';
+import { brandHref, pageHref, primaryNav, type PageId } from '../../utils/routes';
 
 function SocialIcons() {
   return <div className="social-icons" role="group" aria-label="Redes sociais">
@@ -38,7 +40,7 @@ export default function Layout({ page, children }: { page: PageId; children: Rea
       <a className="button header-cta" href={pageHref(page,'contato')}>Fale conosco</a>
       <button ref={menu} className="menu" type="button" aria-expanded={open} aria-controls="navigation" onClick={() => setOpen(value => !value)}>Menu <span aria-hidden="true">{open ? '×' : '☰'}</span></button>
     </div></header>
-    <main id="main" tabIndex={-1}>{children}</main>
+    <main id="main" tabIndex={-1}><AmbientBackground/>{children}</main><SiteMotion/>
     <footer className="footer"><div className="wrap footer-main"><div><Brand page={page}/><p>Desenvolvimento de software sob medida.<br/>Atendimento em todo o Brasil.</p><SocialIcons/></div>
       <nav aria-label="Navegação do rodapé"><Nav page={page}/></nav>
       <div className="footer-contact"><strong>Vamos conversar</strong><a href={pageHref(page,'contato')}>Solicitar orçamento</a></div></div>

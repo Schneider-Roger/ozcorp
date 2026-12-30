@@ -1,0 +1,3 @@
+export default function ProcessSteps() {
+  return <div className="process"><article><span className="step">01</span><h3>Entender</h3><p>Conversamos sobre seu negócio, seus objetivos e o problema a resolver.</p></article><article><span className="step">02</span><h3>Planejar</h3><p>Definimos uma proposta com escopo, entregas e investimento.</p></article><article><span className="step">03</span><h3>Desenvolver</h3><p>Construímos a solução com acompanhamento e validações.</p></article><article><span className="step">04</span><h3>Evoluir</h3><p>Entregamos e avaliamos oportunidades de melhoria e suporte.</p></article></div>;
+}

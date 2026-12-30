@@ -4,14 +4,31 @@ Frontend do redesign OZ-UX-003 v0.3 / UI-001 com evolução UI-002, em React + T
 
 ## Estrutura
 
-- `web/` — aplicação Vite, páginas HTML, código e recursos públicos.
-- `web/src/` — páginas React, componentes organizados por responsabilidade, catálogo comercial, regras do orçamento, rotas, estilos e fontes.
-- `web/public/` — imagens, favicon e licenças estáticas.
-- `tests/` — testes automatizados.
-- `docs/` — arquitetura e contratos.
-- Configurações e lockfile na raiz; artefatos gerados em `dist/` (não versionados).
+```text
+web/
+??? index.html, servicos/, sobre/, contato/  # Entradas HTML independentes
+??? public/                         # Marca, imagens, favicon e licen?as p?blicas
+??? src/
+    ??? app/                        # Inicializa??o e composi??o da aplica??o
+    ??? assets/fonts/               # Fontes locais e suas licen?as
+    ??? components/
+    ?   ??? layout/                 # Estrutura e fundo compartilhados
+    ?   ??? shared/                 # Chamada final e etapas do processo
+    ??? data/                       # Cat?logo comercial e solu??es da Home
+    ??? features/
+    ?   ??? motion/                 # Movimento global
+    ?   ??? quote/                  # Formul?rio e regras do or?amento
+    ?   ??? services/               # Op??es de pre?os
+    ??? pages/                      # P?ginas e imagem da Home
+    ??? styles/                     # Fontes, tokens, layout, responsividade e movimento
+    ??? utils/                      # Rotas e caminhos relativos
+tests/                              # Testes e dados de refer?ncia
+docs/                               # Arquitetura e contratos
+```
 
-Consulte [a arquitetura](docs/architecture.md) e [o guia de contribuição](CONTRIBUTING.md).
+As configura??es e o lockfile ficam na raiz; o build ? gerado em `dist/`. As folhas de estilo s?o carregadas na ordem declarada em `web/src/app/main.tsx`, preservando a cascata.
+
+Consulte [a arquitetura](docs/architecture.md) e [o guia de contribui??o](CONTRIBUTING.md).
 
 ## Executar localmente
 

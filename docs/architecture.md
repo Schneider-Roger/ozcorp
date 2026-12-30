@@ -83,3 +83,7 @@ Estrutura vigente (arquivos principais):
 Os estilos são importados na ordem fontes → regras gerais → responsividade, preservando a cascata das quatro páginas. Os testes mantêm o catálogo integral e verificam separadamente seleção e submissão de orçamento. Não há backend, persistência, envio de dados nem mudança em dependências.
 
 A remoção do portfólio implica a ausência de suas antigas entradas no build; a resposta para caminhos removidos depende da hospedagem (404 ou fallback), sem configuração de deploy nesta etapa. Recuperação via reversão de commit normal na main, sem reescrever histórico. Esta decisão atualiza a organização anterior OZ-REF-001, preservada acima como registro histórico.
+
+## Organização atual do frontend
+
+A aplicação continua sendo um MPA Vite com quatro entradas HTML e URLs relativas. O código de inicialização fica em `web/src/app/`; as páginas em `pages/`; componentes de layout e compartilhados em `components/`; catálogo e conteúdo em `data/`; orçamento, serviços e movimento em `features/`; e rotas em `utils/routes.ts`. Os estilos em `styles/` são importados na ordem declarada por `app/main.tsx`, preservando a cascata. Recursos públicos e fontes locais mantêm seus caminhos. Os registros anteriores descrevem decisões históricas e seus caminhos correspondem à época de cada decisão.

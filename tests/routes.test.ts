@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { routes, pageHref, brandHref, isPageId, primaryNav, type PageId } from '../web/src/lib/routes.ts';
+import { routes, pageHref, brandHref, isPageId, primaryNav, type PageId } from '../web/src/utils/routes.ts';
 
 test('every page links to clean directory URLs below an arbitrary hosting prefix', () => {
   for (const source of Object.keys(routes) as PageId[]) {

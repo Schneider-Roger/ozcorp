@@ -1,4 +1,4 @@
-import { pageHref, type PageId } from '../../lib/routes';
+import { pageHref, type PageId } from '../../utils/routes';
 import { services, estimateFor, isSitePackageId, isSupportPlanId, sitePackages, supportPlans, type ServiceId } from '../../data/pricing';
 
 export default function PriceOptions({ page, ids }: { page: PageId; ids: readonly ServiceId[] }) {

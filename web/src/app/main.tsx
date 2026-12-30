@@ -1,10 +1,14 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
-import { isPageId } from './lib/routes';
-import './styles/fonts.css';
-import './styles/global.css';
-import './styles/responsive.css';
+import { isPageId } from '../utils/routes';
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import '../styles/global.css';
+import '../styles/layout.css';
+import '../styles/responsive.css';
+import '../styles/motion.css';
+import '../styles/accents.css';
 
 const root = document.getElementById('root');
 if (root) {

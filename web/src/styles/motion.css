@@ -1,0 +1,48 @@
+/* Motion is limited to the home page and keeps content visible by default. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 { animation: home-title-enter 700ms cubic-bezier(.2,.7,.2,1) both }
+  .hero-visual img { animation: home-image-enter 900ms cubic-bezier(.2,.7,.2,1) both }
+
+  @supports (animation-timeline: view()) {
+    .summary, .home-services, .home-services ~ .dark, .home-services ~ .split-block, .home-services ~ .closing {
+      animation: home-section-enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 25%;
+    }
+    .summary:focus-within, .home-services:focus-within, .home-services ~ .dark:focus-within,
+    .home-services ~ .split-block:focus-within, .home-services ~ .closing:focus-within { animation: none }
+  }
+}
+@keyframes home-title-enter {
+  from { opacity:0; transform:translateY(14px) }
+  to { opacity:1; transform:translateY(0) }
+}
+@keyframes home-image-enter {
+  from { opacity:0; transform:scale(1.025) }
+  to { opacity:1; transform:scale(1) }
+}
+@keyframes home-section-enter {
+  from { opacity:.5; transform:translateY(12px) }
+  to { opacity:1; transform:translateY(0) }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .hero .button, .closing .button { transition:transform .2s ease, background .2s ease, box-shadow .2s ease }
+  .hero .button:hover, .closing .button:hover { transform:translateY(-3px); box-shadow:0 8px 18px #2457ff26 }
+  .home-services .service-icon, .home-services .line-action svg { transition:transform .2s ease }
+  .home-services .service-line:hover .service-icon { transform:translateY(-3px) }
+  .home-services .service-line:hover .line-action svg { transform:translateX(4px) }
+}
+@media (prefers-reduced-motion:reduce) {
+  .hero h1, .hero-visual img, .summary, .home-services,
+  .home-services ~ .dark, .home-services ~ .split-block, .home-services ~ .closing { animation:none }
+}
+
+/* Keep scrolling lightweight on touch devices and honor system motion settings. */
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
+  .hero-visual img { transform: none !important }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important }
+  .button:hover, .service-line:hover { transform: none }
+}
+
