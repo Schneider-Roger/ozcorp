@@ -9,6 +9,7 @@ import '../styles/layout.css';
 import '../styles/responsive.css';
 import '../styles/motion.css';
 import '../styles/accents.css';
+import '../styles/home-pricing.css';
 
 const root = document.getElementById('root');
 if (root) {

@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+- Desaine-2: Home com seis cards comerciais e os dez preços do catálogo, acesso direto às propostas ou detalhes dos pacotes, sem alterar valores nem incluir manutenção no orçamento.
+
 - OZ-REF-002: organização de estilos, layout, componentes comerciais, lógica do orçamento e testes por responsabilidade.
 - Remoção das entradas e páginas de portfólio/modelos; planos de manutenção permanecem em Serviços, mas são excluídos do orçamento (seletor, URL e validação). Preços, inclusões, logos, dependências e demais páginas preservados.
 

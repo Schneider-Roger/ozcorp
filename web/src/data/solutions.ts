@@ -7,4 +7,4 @@ export const solutions = [
   { id: 'integracao', title: 'Integrações', text: 'Conecte suas ferramentas e diminua o retrabalho causado por informações espalhadas.', icon: Workflow },
   { id: 'suporte', title: 'Manutenção e suporte', text: 'Mantenha seu site ou sistema atualizado e acompanhado conforme as necessidades do seu negócio.', icon: ShieldCheck },
   { id: 'consultoria', title: 'Consultoria tecnológica', text: 'Priorize os próximos passos e invista em tecnologia alinhada aos objetivos da sua empresa.', icon: Compass },
-];
+] as const;
